@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #1860a0, #00f2fe);
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 380px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #333;
+    }
+
+    .screen {
+      width: 100%;
+      height: 60px;
+      margin-bottom: 15px;
+      font-size: 22px;
+      padding: 10px;
+      text-align: right;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    select {
+      width: 48%;
+      padding: 10px;
+      margin: 5px 1%;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      padding: 18px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background: #4facfe;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #007bff;
+    }
+
+    .btn.convert {
+      grid-column: span 2;
+      background: #28a745;
+    }
+
+    .btn.clear {
+      background: #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🌡 Temperature Converter</h2>
+
+    <input type="text" id="screen" class="screen" readonly>
+
+    <div>
+      <select id="fromUnit">
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="K">Kelvin (K)</option>
+      </select>
+
+      <select id="toUnit">
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="K">Kelvin (K)</option>
+      </select>
+    </div>
+
+    <div class="buttons">
+      <button class="btn" onclick="appendNum(7)">7</button>
+      <button class="btn" onclick="appendNum(8)">8</button>
+      <button class="btn" onclick="appendNum(9)">9</button>
+      <button class="btn clear" onclick="clearScreen()">AC</button>
+
+      <button class="btn" onclick="appendNum(4)">4</button>
+      <button class="btn" onclick="appendNum(5)">5</button>
+      <button class="btn" onclick="appendNum(6)">6</button>
+      <button class="btn" onclick="appendDot()">.</button>
+
+      <button class="btn" onclick="appendNum(1)">1</button>
+      <button class="btn" onclick="appendNum(2)">2</button>
+      <button class="btn" onclick="appendNum(3)">3</button>
+      <button class="btn convert" onclick="convert()">Convert</button>
+
+      <button class="btn" onclick="appendNum(0)">0</button>
+    </div>
+  </div>
+
+  <script>
+    let screen = document.getElementById("screen");
+
+    function appendNum(num) {
+      screen.value += num;
+    }
+
+    function appendDot() {
+      if (!screen.value.includes(".")) {
+        screen.value += ".";
+      }
+    }
+
+    function clearScreen() {
+      screen.value = "";
+    }
+
+    function convert() {
+      let value = parseFloat(screen.value);
+      let from = document.getElementById("fromUnit").value;
+      let to = document.getElementById("toUnit").value;
+
+      if (isNaN(value)) {
+        screen.value = "Error";
+        return;
+      }
+
+      let result;
+
+      // Convert from source unit to Celsius first
+      if (from === "C") result = value;
+      else if (from === "F") result = (value - 32) * 5/9;
+      else if (from === "K") result = value - 273.15;
+
+      // Convert Celsius to target unit
+      if (to === "C") result = result;
+      else if (to === "F") result = (result * 9/5) + 32;
+      else if (to === "K") result = result + 273.15;
+
+      screen.value = result.toFixed(2);
+    }
+  </script>
+</body>
+</html>
